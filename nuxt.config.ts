@@ -76,6 +76,11 @@ export default defineNuxtConfig({
         '/api/blog-posts',
         ...getBlogRoutes()
       ]
+    },
+    routeRules: {
+      '/api/blog-posts': { 
+        headers: { 'Content-Type': 'application/json' } 
+      }
     }
   },
   

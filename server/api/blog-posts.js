@@ -3,6 +3,9 @@ import { join } from 'path'
 import matter from 'gray-matter'
 
 export default defineEventHandler((event) => {
+  // Set proper JSON content type
+  setHeader(event, 'Content-Type', 'application/json')
+  
   try {
     const blogDir = join(process.cwd(), 'pages/blog')
     const files = readdirSync(blogDir)
