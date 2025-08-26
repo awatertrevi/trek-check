@@ -6,9 +6,10 @@
         "node": ">=18.0.0"
     },
     "scripts": {
-        "build": "nuxt build",
-        "dev": "nuxt dev",
-        "generate": "nuxt generate",
+        "build": "npm run generate:blog && nuxt build",
+        "dev": "npm run generate:blog && nuxt dev",
+        "generate": "npm run generate:blog && nuxt generate",
+        "generate:blog": "node scripts/generate-blog-data.js",
         "preview": "nuxt preview",
         "postinstall": "nuxt prepare",
         "test": "vitest",

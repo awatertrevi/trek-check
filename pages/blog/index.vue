@@ -90,8 +90,8 @@
 </template>
 
 <script setup>
-// Get blog posts dynamically
-const blogPosts = await $fetch('/api/blog-posts')
+// Get blog posts from static JSON file
+const blogPosts = await $fetch('/blog-posts.json')
 
 // SEO meta tags for blog index
 useSeoMeta({
