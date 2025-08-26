@@ -73,6 +73,7 @@ export default defineNuxtConfig({
       routes: [
         '/',
         '/blog',
+        '/api/blog-posts',
         ...getBlogRoutes()
       ]
     }
