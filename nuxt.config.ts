@@ -20,45 +20,50 @@ function getBlogRoutes() {
 export default defineNuxtConfig({
   devtools: { enabled: false },
   
+  // Site configuration for sitemap
+  site: {
+    url: 'https://trek-check.nl',
+    name: 'TrekCheck'
+  },
+  
   // Modules
   modules: [
     '@nuxtjs/sitemap'
   ],
   
-  // Sitemap configuration
+  // Sitemap configuration for v7+
   sitemap: {
-    hostname: 'https://trek-check.nl',
-    gzip: true,
-    routes: async () => {
+    urls: async () => {
       const blogRoutes = getBlogRoutes()
+      const currentDate = new Date().toISOString().split('T')[0]
       
-      // Create sitemap entries with appropriate metadata
-      const routes = [
+      // Create sitemap entries
+      const urls = [
         {
-          url: '/',
+          loc: '/',
           changefreq: 'monthly',
           priority: 1.0,
-          lastmod: new Date().toISOString().split('T')[0]
+          lastmod: currentDate
         },
         {
-          url: '/blog',
-          changefreq: 'weekly',
+          loc: '/blog',
+          changefreq: 'weekly', 
           priority: 0.8,
-          lastmod: new Date().toISOString().split('T')[0]
+          lastmod: currentDate
         }
       ]
       
       // Add blog post routes
       blogRoutes.forEach(route => {
-        routes.push({
-          url: route,
+        urls.push({
+          loc: route,
           changefreq: 'monthly',
           priority: 0.7,
-          lastmod: new Date().toISOString().split('T')[0]
+          lastmod: currentDate
         })
       })
       
-      return routes
+      return urls
     }
   },
   
@@ -74,8 +79,7 @@ export default defineNuxtConfig({
   },
   
   // GitHub Pages specific optimizations
-  target: 'static',
-  ssr: false, // GitHub Pages serves static files only
+  ssr: false,
   
   // Enable experimental features for better SEO
   experimental: {
