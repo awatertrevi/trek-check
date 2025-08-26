@@ -7,35 +7,50 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [ 18 ]
+        node: [20] # Use LTS for Nuxt 3 and native bindings
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
           cache: npm
           cache-dependency-path: "./package-lock.json"
-      - run: npm install
+
+      # Install with optional deps to pull native bindings like oxc-parser
+      - run: npm ci --include=optional
+
+      # Rebuild native bindings explicitly on Linux CI
+      - run: npm rebuild oxc-parser rollup || true
+
       - run: npm run test:run
 
   deploy:
     needs: test
-    runs-on: ${{ matrix.os }}
-
+    runs-on: ubuntu-latest
     strategy:
       matrix:
-        os: [ ubuntu-latest ]
-        node: [ 18 ]
-
+        node: [20]
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
           cache: npm
           cache-dependency-path: "./package-lock.json"
-      - run: npm install
+
+      # Install with optional deps to avoid "Cannot find native binding"
+      - run: npm ci --include=optional
+
+      # Ensure Nuxt prepares types and runtime before generate
+      - run: npx nuxi prepare
+
+      # Rebuild native bindings explicitly
+      - run: npm rebuild oxc-parser rollup || true
+
       - run: npm run generate
+
       - uses: JamesIves/github-pages-deploy-action@v4.4.0
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
