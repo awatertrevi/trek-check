@@ -26,18 +26,22 @@
             </select>
           </div>
         </div>
-        <div class="-mx-3 md:flex mb-2">
+        <div class="-mx-3 md:flex mb-6">
           <div class="md:w-1/2 px-3 mb-6 md:mb-0">
-            <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="license-car">
-              Kenteken Auto
-            </label>
-            <input v-model="carLicensePlate" type="text" id="license-car" :disabled="isChecking" class="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500 disabled:opacity-50 disabled:cursor-not-allowed" placeholder="AB-123-C">
+            <LicensePlate
+              v-model="carLicensePlate"
+              label="Kenteken Auto"
+              placeholder="XX-XX-XX"
+              :disabled="isChecking"
+            />
           </div>
           <div class="md:w-1/2 px-3">
-            <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="license-caravan">
-              Kenteken Aanhangwagen
-            </label>
-            <input v-model="caravanLicensePlate" type="text" id="license-caravan" :disabled="isChecking" class="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500 disabled:opacity-50 disabled:cursor-not-allowed" placeholder="XY-456-Z">
+            <LicensePlate
+              v-model="caravanLicensePlate"
+              label="Kenteken Aanhangwagen"
+              placeholder="XX-XX-XX"
+              :disabled="isChecking"
+            />
           </div>
         </div>
         <div class="mt-4 text-center">
@@ -94,7 +98,7 @@
               @click="resetForm" 
               class="bg-gray-500 hover:bg-gray-600 text-white font-normal py-2 px-4 rounded text-sm focus:outline-none focus:shadow-outline"
             >
-              Opnieuw beginnen
+              Opnieuw Beginnen
             </button>
           </div>
         </div>
@@ -188,5 +192,7 @@
     trailerInfo.value = null;
     isChecking.value = false;
   };
+
+
   </script>
   

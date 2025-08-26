@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { 
-  validateVehicleCombination
+  validateVehicleCombination,
+  formatLicensePlate
 } from '../lib/vehicle-validation.js'
 
 describe('vehicle-validation', () => {
@@ -171,6 +172,115 @@ describe('vehicle-validation', () => {
       expect(result.totalWeight).toBe(4200)
       expect(result.errors).toContain('❌ Totaalgewicht (4200kg) overschrijdt de limiet voor rijbewijs B (3500kg)')
       expect(result.success).toContain('✅ Auto kan aanhangwagen trekken (1000kg ≤ 1500kg geremd)')
+    })
+  })
+
+  describe('formatLicensePlate', () => {
+    it('should format JBB85N correctly based on sidecode', () => {
+      // JBB85N would be sidecode 11 (XXX-99-X)
+      expect(formatLicensePlate('JBB85N')).toBe('JBB-85-N')
+    })
+
+    it('should format plates with mixed case to uppercase', () => {
+      expect(formatLicensePlate('jbb85n')).toBe('JBB-85-N')
+      expect(formatLicensePlate('ab12cd')).toBe('AB-12-CD')
+    })
+
+    it('should handle plates that already have dashes', () => {
+      expect(formatLicensePlate('JBB-85-N')).toBe('JBB-85-N')
+      expect(formatLicensePlate('AB-12-CD')).toBe('AB-12-CD')
+    })
+
+    it('should handle plates with spaces', () => {
+      expect(formatLicensePlate('JBB 85 N')).toBe('JBB-85-N')
+      expect(formatLicensePlate('AB 12 CD')).toBe('AB-12-CD')
+    })
+
+    it('should handle all 14 Dutch license plate sidecodes correctly', () => {
+      // Sidecode 1: XX-99-99
+      expect(formatLicensePlate('AB1234')).toBe('AB-12-34')
+      
+      // Sidecode 2: 99-99-XX  
+      expect(formatLicensePlate('1234AB')).toBe('12-34-AB')
+      
+      // Sidecode 3: 99-XX-99
+      expect(formatLicensePlate('12AB34')).toBe('12-AB-34')
+      
+      // Sidecode 4: XX-99-XX
+      expect(formatLicensePlate('AB12CD')).toBe('AB-12-CD')
+      
+      // Sidecode 5: XX-XX-99
+      expect(formatLicensePlate('ABCD12')).toBe('AB-CD-12')
+      
+      // Sidecode 6: 99-XX-XX
+      expect(formatLicensePlate('12ABCD')).toBe('12-AB-CD')
+      
+      // Sidecode 7: 99-XXX-9
+      expect(formatLicensePlate('12ABC3')).toBe('12-ABC-3')
+      
+      // Sidecode 8: 9-XXX-99
+      expect(formatLicensePlate('1ABC23')).toBe('1-ABC-23')
+      
+      // Sidecode 9: XX-999-X
+      expect(formatLicensePlate('AB123C')).toBe('AB-123-C')
+      
+      // Sidecode 10: X-999-XX
+      expect(formatLicensePlate('A123BC')).toBe('A-123-BC')
+      
+      // Sidecode 11: XXX-99-X
+      expect(formatLicensePlate('ABC12D')).toBe('ABC-12-D')
+      
+      // Sidecode 12: X-99-XXX
+      expect(formatLicensePlate('A12BCD')).toBe('A-12-BCD')
+      
+      // Sidecode 13: 9-XX-999
+      expect(formatLicensePlate('1AB234')).toBe('1-AB-234')
+      
+      // Sidecode 14: 999-XX-9
+      expect(formatLicensePlate('123AB4')).toBe('123-AB-4')
+    })
+
+    it('should handle diplomatic plates', () => {
+      expect(formatLicensePlate('CDB1')).toBe('CDB1')
+      expect(formatLicensePlate('CDJ45')).toBe('CDJ45')
+      expect(formatLicensePlate('CDA123')).toBe('CDA123')
+    })
+
+    it('should handle edge cases', () => {
+      // Empty or null input
+      expect(formatLicensePlate('')).toBe('')
+      expect(formatLicensePlate(null)).toBe('')
+      expect(formatLicensePlate(undefined)).toBe('')
+      
+      // Non-string input
+      expect(formatLicensePlate(123456)).toBe('')
+      
+      // Wrong length plates
+      expect(formatLicensePlate('AB')).toBe('AB')
+      expect(formatLicensePlate('ABCDEFG')).toBe('ABCDEFG')
+      expect(formatLicensePlate('12345')).toBe('12345')
+    })
+
+    it('should preserve special characters for non-standard plates', () => {
+      expect(formatLicensePlate('123')).toBe('123')
+      expect(formatLicensePlate('TOOLONG123')).toBe('TOOLONG123')
+    })
+
+    it('should handle unknown formats gracefully', () => {
+      // Invalid patterns that don't match any sidecode
+      expect(formatLicensePlate('ABCD12')).toBe('AB-CD-12') // This actually matches sidecode 5
+      expect(formatLicensePlate('A1B2C3')).toBe('A1B2C3') // Invalid pattern
+    })
+
+    it('should match real-world examples from the app placeholders', () => {
+      // From the app.vue placeholders
+      expect(formatLicensePlate('AB123C')).toBe('AB-123-C') // Sidecode 9
+      expect(formatLicensePlate('XY456Z')).toBe('XY-456-Z') // Sidecode 9
+    })
+
+    it('should handle the specific user example Z611BS', () => {
+      // User provided example: Z611BS should become Z-611-BS
+      expect(formatLicensePlate('Z611BS')).toBe('Z-611-BS') // Sidecode 10: X-999-XX
     })
   })
 })
