@@ -1,11 +1,75 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { readdirSync } from 'fs'
+import { join } from 'path'
+
+// Function to dynamically get blog post routes
+function getBlogRoutes() {
+  try {
+    const blogDir = join(process.cwd(), 'pages/blog')
+    const files = readdirSync(blogDir)
+    
+    return files
+      .filter(file => file.endsWith('.vue') && file !== 'index.vue')
+      .map(file => `/blog/${file.replace('.vue', '')}`)
+  } catch (error) {
+    console.warn('Could not read blog directory:', error)
+    return []
+  }
+}
+
 export default defineNuxtConfig({
   devtools: { enabled: false },
+  
+  // Modules
+  modules: [
+    '@nuxtjs/sitemap'
+  ],
+  
+  // Sitemap configuration
+  sitemap: {
+    hostname: 'https://trek-check.nl',
+    gzip: true,
+    routes: async () => {
+      const blogRoutes = getBlogRoutes()
+      
+      // Create sitemap entries with appropriate metadata
+      const routes = [
+        {
+          url: '/',
+          changefreq: 'monthly',
+          priority: 1.0,
+          lastmod: new Date().toISOString().split('T')[0]
+        },
+        {
+          url: '/blog',
+          changefreq: 'weekly',
+          priority: 0.8,
+          lastmod: new Date().toISOString().split('T')[0]
+        }
+      ]
+      
+      // Add blog post routes
+      blogRoutes.forEach(route => {
+        routes.push({
+          url: route,
+          changefreq: 'monthly',
+          priority: 0.7,
+          lastmod: new Date().toISOString().split('T')[0]
+        })
+      })
+      
+      return routes
+    }
+  },
   
   // SEO and Performance optimizations for GitHub Pages
   nitro: {
     prerender: {
-      routes: ['/']
+      routes: [
+        '/',
+        '/blog',
+        ...getBlogRoutes()
+      ]
     }
   },
   

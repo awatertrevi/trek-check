@@ -9,6 +9,13 @@
           <p class="text-lg text-gray-600 text-center max-w-2xl mb-4">
             Gebruik officiële RDW kenteken data om direct te zien of je combinatie van auto en caravan/aanhangwagen mag rijden met je huidige rijbewijs (B, BE, etc.).
           </p>
+          
+          <!-- Navigation to blog -->
+          <nav class="mb-6">
+            <NuxtLink to="/blog" class="text-blue-600 hover:text-blue-800 underline font-medium">
+              📖 Lees onze blog over rijbewijzen en aanhangwagens
+            </NuxtLink>
+          </nav>
       </div>
     </header>
 
@@ -122,6 +129,16 @@
   import licenses from '@/lib/driving-licenses.js';
   import { validateVehicleCombination } from '@/lib/vehicle-validation.js';
   
+  // SEO meta tags
+  useSeoMeta({
+    title: 'TrekCheck - Controleer of je de combinatie mag rijden met jouw rijbewijs',
+    ogTitle: 'TrekCheck - Gratis Rijbewijs & Aanhangwagen Combinatie Checker',
+    description: 'Gratis online tool om te controleren of je auto/aanhangwagen combinatie mag rijden met jouw rijbewijs. Gebruikt officiële RDW data voor betrouwbare resultaten.',
+    ogDescription: 'Controleer direct of je auto/aanhangwagen combinatie toegestaan is met jouw rijbewijs. Gebruikt officiële RDW kenteken data.',
+    ogImage: 'https://trek-check.nl/caravan.jpg',
+    twitterCard: 'summary_large_image',
+  })
+  
   const selectedLicense = ref('');
   const carLicensePlate = ref('');
   const caravanLicensePlate = ref('');
@@ -193,6 +210,4 @@
     isChecking.value = false;
   };
 
-
   </script>
-  

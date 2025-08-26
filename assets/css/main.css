@@ -1,3 +1,40 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Shared blog prose styles */
+.prose h2 {
+  @apply text-2xl font-bold text-gray-800 mt-8 mb-4;
+}
+
+.prose h3 {
+  @apply text-xl font-semibold text-gray-800 mt-2 mb-3;
+}
+
+.prose h4 {
+  @apply text-lg font-semibold text-gray-800 mt-4 mb-2;
+}
+
+.prose p {
+  @apply text-gray-700 leading-relaxed mb-4;
+}
+
+.prose ul, .prose ol {
+  @apply ml-6 mb-4;
+}
+
+.prose li {
+  @apply mb-2 text-gray-700;
+}
+
+.prose table {
+  @apply text-sm;
+}
+
+.prose th {
+  @apply font-semibold text-gray-800;
+}
+
+.prose td {
+  @apply text-gray-700;
+}
