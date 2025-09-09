@@ -22,15 +22,13 @@
       <div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4 flex flex-col">
         <div class="-mx-3 md:flex mb-6">
           <div class="md:w-full px-3 mb-6 md:mb-0">
-            <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="license-type">
-              Rijbewijs
-            </label>
-            <select v-model="selectedLicense" id="license-type" :disabled="isChecking" class="block appearance-none w-full bg-gray-200 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 disabled:opacity-50 disabled:cursor-not-allowed">
-              <option disabled value="">Kies je rijbewijs</option>
-              <option v-for="license in licenses" :key="license.type" :value="license.type">
-                {{ license.type }}
-              </option>
-            </select>
+            <DriversLicenseDropdown
+              v-model="selectedLicense"
+              label="Rijbewijs"
+              placeholder="Kies je rijbewijs"
+              :disabled="isChecking"
+              :options="licenseOptions"
+            />
           </div>
         </div>
         <div class="-mx-3 md:flex mb-6">
@@ -124,7 +122,7 @@
   </template>
   
   <script setup>
-  import { ref, watch } from 'vue';
+  import { ref, watch, computed } from 'vue';
   import axios from 'axios';
   import licenses from '@/lib/driving-licenses.js';
   import { validateVehicleCombination } from '@/lib/vehicle-validation.js';
@@ -150,6 +148,14 @@
   const isChecking = ref(false);
   const carInfo = ref(null);
   const trailerInfo = ref(null);
+
+  // Transform licenses array for the dropdown component
+  const licenseOptions = computed(() => {
+    return licenses.map(license => ({
+      value: license.type,
+      label: license.type
+    }));
+  });
 
   watch(selectedLicense, (newValue) => {
     if (newValue) {
