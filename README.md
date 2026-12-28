@@ -15,6 +15,8 @@ All illustrations are inline SVG in Vue components, so they share the page's fon
 
 Blog posts wrap their content in `<BlogPost>`, which renders the header, illustration, call to action and related posts. The frontmatter at the top of each post still feeds `public/blog-posts.json`.
 
+The logo is a trailer shaped like a Dutch licence plate with a check mark on it. `public/logo.svg` is the mark for light backgrounds and `public/favicon.svg` the same mark on a navy tile. Every PNG icon and `favicon.ico` in `public/` is rendered from those two files: after changing either, run `./scripts/generate-icons.sh` (needs `rsvg-convert` and `magick`).
+
 The typeface is Overpass (and Overpass Mono for the plates), self-hosted from `public/fonts` under the SIL Open Font License.
 
 ## Setup

@@ -1,7 +1,7 @@
 <template>
   <header class="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-4 sm:px-8">
-    <NuxtLink to="/" class="flex items-center gap-3 rounded-lg" aria-label="TrekCheck, naar de checker">
-      <img src="/logo.png" alt="" width="667" height="393" class="h-9 w-auto">
+    <NuxtLink to="/" class="flex items-center gap-2.5 rounded-lg" aria-label="TrekCheck, naar de checker">
+      <img src="/logo.svg" alt="" width="64" height="64" class="h-11 w-11">
       <span class="text-xl font-extrabold tracking-tight text-navy">TrekCheck</span>
     </NuxtLink>
     <nav aria-label="Hoofdmenu" class="flex items-center gap-1 text-[15px] font-bold">

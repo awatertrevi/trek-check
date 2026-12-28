@@ -108,13 +108,9 @@ export default defineNuxtConfig({
             { name: 'rating', content: 'general' },
             { name: 'distribution', content: 'global' },
         
-            // Favicon and PWA
-            { name: 'apple-touch-icon', content: '/apple-touch-icon.png' },
-            { name: 'icon', content: '/favicon-32x32.png' },
-            { name: 'icon', content: '/favicon-16x16.png' },
-            { name: 'manifest', content: '/site.webmanifest' },
-            { name: 'msapplication-TileColor', content: '#da532c' },
-            { name: 'theme-color', content: '#ffffff' },
+            // PWA
+            { name: 'msapplication-TileColor', content: '#1D395E' },
+            { name: 'theme-color', content: '#CFE4F5' },
 
             // Enhanced Open Graph
             { property: 'og:title', content: 'TrekCheck - Gratis Rijbewijs & Aanhangwagen Combinatie Checker' },
@@ -133,6 +129,14 @@ export default defineNuxtConfig({
             { property: 'twitter:image', content: 'https://trek-check.nl/caravan.jpg' },
             { property: 'twitter:site', content: '@trekcheck' },
             { property: 'twitter:creator', content: '@awatertrevi' },
+        ],
+        // Icons are generated from public/favicon.svg by scripts/generate-icons.sh
+        link: [
+            { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+            { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
+            { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
+            { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-icon-180x180.png' },
+            { rel: 'manifest', href: '/site.webmanifest' },
         ],
         script: [
             // JSON-LD Structured Data
