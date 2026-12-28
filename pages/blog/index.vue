@@ -40,7 +40,7 @@ useSeoMeta({
   ogTitle: 'TrekCheck Blog - Expert tips over rijbewijzen en aanhangwagens',
   description: 'Ontdek alles over rijbewijzen, aanhangwagens en voertuigcombinaties. Expert tips, regelgeving en praktische gidsen voor Nederlandse automobilisten.',
   ogDescription: 'Expert blog over rijbewijzen, aanhangwagens en voertuigcombinaties in Nederland. Praktische tips en actuele informatie.',
-  ogImage: 'https://trek-check.nl/caravan.jpg',
+  ogImage: 'https://trek-check.nl/og-image.png',
   twitterCard: 'summary_large_image',
 })
 </script>

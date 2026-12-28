@@ -221,7 +221,7 @@ useSeoMeta({
   ogTitle: 'RDW kenteken opzoeken: Officiële voertuiggegevens controleren',
   description: 'Leer hoe je kentekens opzoekt in de RDW database. Complete gids voor het vinden van gewichten, trekrechten en technische gegevens van voertuigen.',
   ogDescription: 'Complete handleiding voor het opzoeken van kentekens in de RDW database. Vind gewichten, trekrechten en officiële voertuiggegevens.',
-  ogImage: 'https://trek-check.nl/caravan.jpg',
+  ogImage: 'https://trek-check.nl/og-image.png',
   twitterCard: 'summary_large_image',
   keywords: 'kenteken opzoeken, RDW database, voertuiggegevens, trekgewicht controleren, massa voertuig, kenteken checker',
 })

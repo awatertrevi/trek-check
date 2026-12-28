@@ -49,6 +49,55 @@
       <circle cx="120" cy="-15" r="2.2" :fill="deep" />
     </g>
 
+    <!-- Boat trailer with a sloop, bow towards the car -->
+    <g v-else-if="kind === 'boat'">
+      <path d="M0,-18 L44,-27 L198,-27" fill="none" :stroke="deep" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M18,-21 L18,-9" :stroke="deep" stroke-width="2.6" stroke-linecap="round" />
+      <circle cx="18" cy="-7" r="3.6" :fill="deep" />
+      <path d="M44,-27 L47,-58" :stroke="deep" stroke-width="4" stroke-linecap="round" />
+      <rect x="41" y="-64" width="12" height="8" rx="2.5" :fill="deep" />
+      <path d="M98,-27 L102,-42 M174,-27 L172,-42" :stroke="deep" stroke-width="3.5" stroke-linecap="round" />
+      <path fill="#D23B30" d="M40,-76 L200,-76 L200,-46 Q200,-42 196,-42 L104,-42 Q66,-44 40,-76 Z" />
+      <path fill="#FFFFFF" d="M40,-76 L200,-76 L200,-56 L61.5,-56 Q49.9,-63.8 40,-76 Z" />
+      <path d="M55,-65 L200,-65" :stroke="accent" stroke-width="3.5" />
+      <path d="M56,-76 L56,-83 L98,-83" fill="none" stroke="#C6D4E3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      <path :fill="glass" d="M124,-76 L132,-93 L154,-93 L158,-76 Z" />
+      <path d="M124,-76 L132,-93 L154,-93" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
+      <rect x="196" y="-88" width="16" height="17" rx="5" :fill="deep" />
+      <rect x="201" y="-72" width="6" height="34" rx="2" :fill="deep" />
+      <path d="M201,-40 L214,-43 L214,-35 Z" :fill="deep" />
+      <rect x="186" y="-34" width="8" height="6" rx="2" fill="#E2574C" />
+      <circle cx="128" cy="-15" r="15" :fill="deep" />
+      <circle cx="128" cy="-15" r="6.5" fill="#DCE6F0" />
+      <circle cx="128" cy="-15" r="2.2" :fill="deep" />
+      <path d="M106,-18 A23,23 0 0 1 150,-18" fill="none" :stroke="body" stroke-width="4" stroke-linecap="round" />
+    </g>
+
+    <!-- Horse trailer, with the horse looking out of the front window -->
+    <g v-else-if="kind === 'horse'">
+      <path d="M0,-18 L40,-26" :stroke="deep" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M17,-20 L17,-9" :stroke="deep" stroke-width="2.6" stroke-linecap="round" />
+      <circle cx="17" cy="-7" r="3.6" :fill="deep" />
+      <path
+        :fill="body"
+        d="M36,-42 L36,-90 Q36,-116 62,-118 L190,-118 Q204,-118 204,-104 L204,-36 Q204,-24 192,-24 L140.3,-24 A20,20 0 0 0 103.7,-24 L50,-24 Q36,-24 36,-38 Z"
+      />
+      <path fill="#FFFFFF" d="M36,-62 L36,-90 Q36,-116 62,-118 L190,-118 Q204,-118 204,-104 L204,-62 Z" />
+      <rect x="36" y="-66" width="168" height="3.5" :fill="accent" />
+      <rect x="52" y="-106" width="42" height="28" rx="7" :fill="glass" />
+      <path fill="#A86F45" d="M94,-78 L80,-78 Q76,-86 69,-88 L60,-90 Q55,-91 56,-95 Q58,-99 64,-99 L72,-100 Q80,-101 85,-98 L94,-92 Z" />
+      <path fill="#A86F45" d="M75,-99 L78,-105 L81,-99 Z" />
+      <path d="M85,-98 Q91,-94 93,-88" fill="none" stroke="#6E4528" stroke-width="3" stroke-linecap="round" />
+      <circle cx="69" cy="-95" r="1.4" :fill="deep" />
+      <circle cx="58.5" cy="-93" r="1" fill="#6E4528" />
+      <rect x="110" y="-106" width="40" height="7" rx="3.5" fill="#E3EAF2" />
+      <rect x="164" y="-110" width="32" height="80" rx="6" fill="none" stroke="#C6D4E3" stroke-width="2" />
+      <rect x="198.5" y="-44" width="5.5" height="8" rx="2.2" fill="#E2574C" />
+      <circle cx="122" cy="-16" r="16" :fill="deep" />
+      <circle cx="122" cy="-16" r="7" fill="#DCE6F0" />
+      <circle cx="122" cy="-16" r="2.3" :fill="deep" />
+    </g>
+
     <!-- Closed box trailer, as in the logo -->
     <g v-else>
       <path d="M0,-18 L40,-24" :stroke="deep" stroke-width="4.5" stroke-linecap="round" />
@@ -70,7 +119,7 @@
 
 <script setup>
 defineProps({
-  // 'caravan' | 'open' | 'closed'
+  // One of TRAILER_KINDS in lib/trailer-kinds.js
   kind: { type: String, default: 'caravan' },
   body: { type: String, default: '#1D395E' },
   deep: { type: String, default: '#14283F' },

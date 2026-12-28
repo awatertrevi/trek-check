@@ -235,7 +235,7 @@ useSeoMeta({
   ogTitle: 'Aanhangwagen regels 2024: Alle wijzigingen op een rij',
   description: 'Ontdek alle nieuwe aanhangwagen regels voor 2024 in Nederland. LED verlichting, gewichtsregels, boetes en meer. Blijf compliant met de laatste regelgeving.',
   ogDescription: 'Compleet overzicht van nieuwe aanhangwagen regels 2024: LED-verlichting, gewichtscontrole, boetes en certificering.',
-  ogImage: 'https://trek-check.nl/caravan.jpg',
+  ogImage: 'https://trek-check.nl/og-image.png',
   twitterCard: 'summary_large_image',
   keywords: 'aanhangwagen regels 2024, nieuwe wetgeving aanhangwagen, LED verlichting aanhanger, neusgewicht regels, boetes overbelading 2024',
 })

@@ -130,6 +130,7 @@ import { ref, computed, nextTick } from 'vue';
 import axios from 'axios';
 import licenses from '@/lib/driving-licenses.js';
 import { validateVehicleCombination } from '@/lib/vehicle-validation.js';
+import { randomTrailerKind, trailerKindFor } from '@/lib/trailer-kinds.js';
 
 // SEO meta tags
 useSeoMeta({
@@ -137,7 +138,7 @@ useSeoMeta({
   ogTitle: 'TrekCheck - Gratis Rijbewijs & Aanhangwagen Combinatie Checker',
   description: 'Gratis online tool om te controleren of je auto/aanhangwagen combinatie mag rijden met jouw rijbewijs. Gebruikt officiële RDW data voor betrouwbare resultaten.',
   ogDescription: 'Controleer direct of je auto/aanhangwagen combinatie toegestaan is met jouw rijbewijs. Gebruikt officiële RDW kenteken data.',
-  ogImage: 'https://trek-check.nl/caravan.jpg',
+  ogImage: 'https://trek-check.nl/og-image.png',
   twitterCard: 'summary_large_image',
 })
 
@@ -157,7 +158,7 @@ const loading = ref(false);
 const formError = ref('');
 const carInfo = ref(null);
 const trailerInfo = ref(null);
-const trailerKind = ref('caravan');
+const trailerKind = ref(randomTrailerKind()); // another trailer on every page load
 const resultPanel = ref(null);
 
 const verdict = computed(() => (result.value === null ? null : result.value ? 'allowed' : 'denied'));
@@ -170,14 +171,6 @@ const resultLines = computed(() => [
 ]);
 
 const formatKg = (kg) => `${Number(kg).toLocaleString('nl-NL')} kg`;
-
-// RDW "inrichting" decides which trailer the illustration shows.
-const trailerKindFor = (vehicle) => {
-  const body = (vehicle.inrichting || '').toLowerCase();
-  if (body.includes('caravan') || body.includes('kampeer')) return 'caravan';
-  if (body.includes('open')) return 'open';
-  return 'closed';
-};
 
 const fetchVehicleDetails = async (licensePlate) => {
   try {
@@ -219,7 +212,7 @@ const checkVehicles = async () => {
     validationSuccess.value = validationResult.success;
     carInfo.value = validationResult.carInfo;
     trailerInfo.value = validationResult.trailerInfo;
-    trailerKind.value = trailerKindFor(caravanData);
+    trailerKind.value = trailerKindFor(caravanData.inrichting);
     locked.value = true;
 
     await nextTick();
@@ -247,7 +240,7 @@ const resetForm = () => {
   validationSuccess.value = [];
   carInfo.value = null;
   trailerInfo.value = null;
-  trailerKind.value = 'caravan';
+  trailerKind.value = randomTrailerKind();
   formError.value = '';
   locked.value = false;
 };

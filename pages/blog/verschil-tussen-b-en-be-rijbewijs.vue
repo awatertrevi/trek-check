@@ -98,7 +98,7 @@ useSeoMeta({
   ogTitle: 'B vs BE rijbewijs: Complete gids voor aanhangwagen rijders',
   description: 'Ontdek het verschil tussen B en BE rijbewijs. Wanneer heb je welke nodig voor aanhangwagens? Complete gids met praktische voorbeelden en gewichtslimiet.',
   ogDescription: 'Complete gids over het verschil tussen B en BE rijbewijs voor aanhangwagens en caravans. Praktische voorbeelden en gewichtslimiet uitgelegd.',
-  ogImage: 'https://trek-check.nl/caravan.jpg',
+  ogImage: 'https://trek-check.nl/og-image.png',
   twitterCard: 'summary_large_image',
   keywords: 'B rijbewijs, BE rijbewijs, verschil B BE, aanhangwagen rijbewijs, caravan rijbewijs, gewichtslimiet, trekgewicht',
 })

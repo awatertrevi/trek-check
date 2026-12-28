@@ -178,12 +178,18 @@ import { computed } from 'vue'
 const props = defineProps({
   // null | 'allowed' | 'denied'
   verdict: { type: String, default: null },
-  // 'caravan' | 'open' | 'closed'
+  // One of TRAILER_KINDS in lib/trailer-kinds.js
   trailerKind: { type: String, default: 'caravan' },
 })
 
 const label = computed(() => {
-  const trailer = { caravan: 'een caravan', open: 'een open aanhangwagen', closed: 'een gesloten aanhangwagen' }[props.trailerKind]
+  const trailer = {
+    caravan: 'een caravan',
+    open: 'een open aanhangwagen',
+    closed: 'een gesloten aanhangwagen',
+    boat: 'een boottrailer met een sloep',
+    horse: 'een paardentrailer',
+  }[props.trailerKind] || 'een aanhangwagen'
   const verdict = { allowed: ' Deze combinatie is toegestaan.', denied: ' Deze combinatie is niet toegestaan.' }[props.verdict] || ''
   return `Een auto met ${trailer} in een polderlandschap met een molen.${verdict}`
 })

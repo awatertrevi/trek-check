@@ -8,14 +8,16 @@ All illustrations are inline SVG in Vue components, so they share the page's fon
 
 | Component | What it draws |
 | --- | --- |
-| `HeroScene.vue` | The polder landscape on the home page. The combination stands on its bottom edge and the form pulls itself up underneath it (see the `.deck-wrap` rule in `pages/index.vue`). It shows the verdict and swaps the trailer for the kind the RDW reports (`inrichting`). |
-| `SceneCar.vue`, `SceneTrailer.vue` | The vehicles (`<g>` roots, to be placed inside an `<svg>`). Trailer kinds: `caravan`, `open`, `closed`. |
+| `HeroScene.vue` | The polder landscape on the home page. The combination stands on its bottom edge and the form pulls itself up underneath it (see the `.deck-wrap` rule in `pages/index.vue`). It shows the verdict. |
+| `SceneCar.vue`, `SceneTrailer.vue` | The vehicles (`<g>` roots, to be placed inside an `<svg>`). The trailer kinds are listed in `lib/trailer-kinds.js`: the home page picks one at random on every load, and after a check shows the one matching the RDW `inrichting`. |
 | `BlogIllustration.vue` | One spot illustration per blog post, picked by slug. A new post without its own branch gets the fallback (car with caravan). |
 | `LicensePicker.vue`, `WeightMeter.vue` | The driving licence cards and the weight readout in the result. |
 
 Blog posts wrap their content in `<BlogPost>`, which renders the header, illustration, call to action and related posts. The frontmatter at the top of each post still feeds `public/blog-posts.json`.
 
 The logo is a trailer shaped like a Dutch licence plate with a check mark on it. `public/logo.svg` is the mark for light backgrounds and `public/favicon.svg` the same mark on a navy tile. Every PNG icon and `favicon.ico` in `public/` is rendered from those two files: after changing either, run `./scripts/generate-icons.sh` (needs `rsvg-convert` and `magick`).
+
+`public/og-image.png` (the social share image) is a 1200×630 screenshot of the home page; take a new one after a visible change to the hero.
 
 The typeface is Overpass (and Overpass Mono for the plates), self-hosted from `public/fonts` under the SIL Open Font License.
 
