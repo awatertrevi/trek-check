@@ -31,11 +31,11 @@
     "categories": ["utilities", "productivity", "automotive"],
     "screenshots": [
         {
-            "src": "/caravan.jpg",
+            "src": "/og-image.png",
             "sizes": "1200x630",
-            "type": "image/jpeg",
-            "platform": "wide",
-            "label": "TrekCheck - Caravan aanhangwagen rijbewijs controle"
+            "type": "image/png",
+            "form_factor": "wide",
+            "label": "TrekCheck - Mag je deze aanhangwagen trekken met jouw rijbewijs?"
         }
     ]
 }
