@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>TrekCheck</title>
+  <path d="M17 41 6 46.5" fill="none" stroke="#1D395E" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="5.5" cy="47" r="3.4" fill="#1D395E"/>
+  <rect x="13" y="9" width="48" height="34" rx="7.5" fill="#FFCF00"/>
+  <path d="M13 16.5a7.5 7.5 0 0 1 7.5-7.5h3.5v34h-3.5a7.5 7.5 0 0 1-7.5-7.5Z" fill="#1F5FA9"/>
+  <rect x="13" y="9" width="48" height="34" rx="7.5" fill="none" stroke="#1D395E" stroke-width="4"/>
+  <path d="m31 26.5 7.5 7.5 14-15.5" fill="none" stroke="#1D395E" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40" cy="48" r="9" fill="#14283F"/>
+  <circle cx="40" cy="48" r="3.6" fill="#DCE6F0"/>
+</svg>
