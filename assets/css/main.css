@@ -2,29 +2,120 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Shared blog prose styles */
+/* Overpass is drawn after Highway Gothic, the road-sign alphabet. Self-hosted (OFL). */
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/overpass-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Overpass Mono';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/overpass-mono-latin-wght-normal.woff2') format('woff2');
+}
+
+@layer base {
+  html {
+    @apply bg-paper text-navy-deep;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply font-sans antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid theme('colors.sign.DEFAULT');
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-sign px-6 py-3 text-base font-bold text-white transition-colors;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    @apply bg-sign-dark;
+  }
+
+  .btn-primary:disabled {
+    @apply cursor-progress opacity-70;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-navy/20 bg-white px-5 py-2.5 text-sm font-bold text-navy transition-colors;
+  }
+
+  .btn-quiet:hover {
+    @apply border-navy/50;
+  }
+
+  .text-link {
+    @apply font-semibold text-sign underline decoration-sign/40 underline-offset-4 transition-colors;
+  }
+
+  .text-link:hover {
+    @apply text-sign-dark decoration-sign-dark;
+  }
+}
+
+/* Blog prose */
+.prose {
+  @apply text-[1.0625rem] leading-7 text-navy-deep/90;
+}
+
+.prose > :first-child {
+  @apply mt-0;
+}
+
 .prose h2 {
-  @apply text-2xl font-bold text-gray-800 mt-8 mb-4;
+  @apply mb-3 mt-10 text-2xl font-extrabold leading-tight text-navy;
 }
 
-.prose h3 {
-  @apply text-xl font-semibold text-gray-800 mt-2 mb-3;
+/* Headings inside callouts keep their own utility classes. */
+.prose h3:not([class]) {
+  @apply mb-2 mt-7 text-xl font-bold text-navy;
 }
 
-.prose h4 {
-  @apply text-lg font-semibold text-gray-800 mt-4 mb-2;
+.prose h4:not([class]) {
+  @apply mb-2 mt-5 text-lg font-bold text-navy;
+}
+
+.prose h3[class],
+.prose h4[class] {
+  @apply text-lg font-bold;
 }
 
 .prose p {
-  @apply text-gray-700 leading-relaxed mb-4;
+  @apply mb-4;
 }
 
-.prose ul, .prose ol {
-  @apply ml-6 mb-4;
+.prose ul,
+.prose ol {
+  @apply mb-4 ml-5;
+}
+
+.prose ul {
+  @apply list-disc;
+}
+
+.prose ol {
+  @apply list-decimal;
 }
 
 .prose li {
-  @apply mb-2 text-gray-700;
+  @apply mb-2 pl-1;
+}
+
+.prose li::marker {
+  @apply text-sign;
 }
 
 .prose table {
@@ -32,9 +123,19 @@
 }
 
 .prose th {
-  @apply font-semibold text-gray-800;
+  @apply bg-sky-pale font-bold text-navy;
 }
 
-.prose td {
-  @apply text-gray-700;
+.prose a:not([class]) {
+  @apply text-link;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

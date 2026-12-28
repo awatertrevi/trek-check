@@ -1,7 +1,6 @@
 <template>
   <div class="license-plate-container">
-    <!-- Label positioned above like form labels -->
-    <label v-if="label" class="plate-label">{{ label.toUpperCase() }}</label>
+    <label v-if="label" class="plate-label" :for="inputId">{{ label }}</label>
     
     <div class="license-plate" :class="{ 'focused': isFocused, 'disabled': disabled }">
       <!-- EU Stars and NL section -->
@@ -32,6 +31,7 @@
       <!-- License plate number input -->
       <div class="plate-input-container">
         <input 
+          :id="inputId"
           ref="plateInput"
           v-model="displayValue"
           @input="onInput"
@@ -43,6 +43,9 @@
           class="plate-input"
           maxlength="8"
           type="text"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
         />
       </div>
     </div>
@@ -50,7 +53,7 @@
 </template>
 
 <script setup>
-import { ref, watch, nextTick } from 'vue'
+import { ref, watch, nextTick, useId } from 'vue'
 import { formatLicensePlate } from '@/lib/vehicle-validation.js'
 
 const props = defineProps({
@@ -74,14 +77,15 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue'])
 
+const inputId = useId()
 const plateInput = ref(null)
 const isFocused = ref(false)
 const displayValue = ref('')
 
 // Initialize display value
 watch(() => props.modelValue, (newValue) => {
-  if (newValue && newValue !== displayValue.value) {
-    displayValue.value = newValue
+  if (newValue !== displayValue.value) {
+    displayValue.value = newValue || ''
   }
 }, { immediate: true })
 
@@ -147,8 +151,8 @@ defineExpose({ focus })
     0 2px 4px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
   transition: all 0.2s ease;
-  min-height: 48px;
-  font-family: 'Monaco', 'Consolas', monospace;
+  min-height: 52px;
+  font-family: 'Overpass Mono', ui-monospace, Menlo, monospace;
   overflow: hidden;
 }
 
@@ -161,9 +165,7 @@ defineExpose({ focus })
 
 .license-plate.disabled {
   background: linear-gradient(135deg, #FFD700 0%, #FFC700 100%);
-  border-color: #a0aec0;
-  opacity: 0.6;
-  cursor: not-allowed;
+  border-color: #1a365d;
 }
 
 .eu-section {
@@ -214,45 +216,49 @@ defineExpose({ focus })
   background: transparent;
   border: none;
   outline: none;
-  font-size: 20px;
-  font-weight: bold;
-  font-family: 'Monaco', 'Consolas', monospace;
-  color: #1a202c;
+  font-size: 22px;
+  font-weight: 700;
+  font-family: 'Overpass Mono', ui-monospace, Menlo, monospace;
+  color: #14283f;
   letter-spacing: 2px;
   text-align: center;
   width: 100%;
+  min-width: 0;
+  padding: 3px 4px 0;
   text-transform: uppercase;
 }
 
 .plate-input::placeholder {
-  color: #666;
-  font-weight: normal;
+  color: rgba(20, 40, 63, 0.4);
+  font-weight: 500;
 }
 
 .plate-input:disabled {
-  cursor: not-allowed;
-  color: #718096;
+  color: #14283f;
+  -webkit-text-fill-color: #14283f;
+  opacity: 1;
 }
 
 .plate-label {
   display: block;
-  text-transform: uppercase;
-  font-weight: bold;
-  font-size: 12px;
-  color: #374151;
+  font-weight: 700;
+  font-size: 14px;
+  color: #1d395e;
   margin-bottom: 8px;
-  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Responsive adjustments */
 @media (max-width: 640px) {
   .license-plate {
-    min-height: 40px;
+    min-height: 46px;
   }
   
   .plate-input {
     font-size: 18px;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
   }
   
   .eu-section {

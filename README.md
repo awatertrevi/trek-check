@@ -1,6 +1,21 @@
-# Nuxt 3 Minimal Starter
+# TrekCheck
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Checks whether a car and trailer combination may be driven with a given Dutch driving licence, using RDW open data. Built with [Nuxt 3](https://nuxt.com/docs/getting-started/introduction).
+
+## Design and illustrations
+
+All illustrations are inline SVG in Vue components, so they share the page's fonts and colours (see `tailwind.config.js`).
+
+| Component | What it draws |
+| --- | --- |
+| `HeroScene.vue` | The polder landscape on the home page. The combination stands on its bottom edge and the form pulls itself up underneath it (see the `.deck-wrap` rule in `pages/index.vue`). It shows the verdict and swaps the trailer for the kind the RDW reports (`inrichting`). |
+| `SceneCar.vue`, `SceneTrailer.vue` | The vehicles (`<g>` roots, to be placed inside an `<svg>`). Trailer kinds: `caravan`, `open`, `closed`. |
+| `BlogIllustration.vue` | One spot illustration per blog post, picked by slug. A new post without its own branch gets the fallback (car with caravan). |
+| `LicensePicker.vue`, `WeightMeter.vue` | The driving licence cards and the weight readout in the result. |
+
+Blog posts wrap their content in `<BlogPost>`, which renders the header, illustration, call to action and related posts. The frontmatter at the top of each post still feeds `public/blog-posts.json`.
+
+The typeface is Overpass (and Overpass Mono for the plates), self-hosted from `public/fonts` under the SIL Open Font License.
 
 ## Setup
 
